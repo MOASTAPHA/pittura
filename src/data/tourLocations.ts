@@ -18,6 +18,8 @@ export interface CuratedLocation {
   type: 'historical' | 'natural' | 'modern' | 'cultural' | 'religious';
   coords: [number, number]; // [lat, lng]
   featured?: boolean;
+  /** True while the thumbnail is a branded placeholder rather than a real photo. */
+  placeholderImage?: boolean;
   established?: LocalizedText;
   visitInfo?: LocalizedText;
 }
@@ -36,7 +38,6 @@ export const curatedLocations: CuratedLocation[] = [
       en: 'A stunning natural rock formation in AlUla that resembles an elephant reaching its trunk to the ground. This iconic geological wonder stands against the vast desert backdrop, showcasing millions of years of wind and sand erosion that sculpted this majestic natural monument.',
       ar: 'تكوين صخري طبيعي مذهل في العلا يشبه فيلاً يمد خرطومه نحو الأرض. تقف هذه الأعجوبة الجيولوجية الأيقونية أمام خلفية صحراوية شاسعة، تعرض ملايين السنين من تآكل الرياح والرمال التي نحتت هذا النصب الطبيعي المهيب.',
     },
-    skyboxUrl: 'https://skybox.blockadelabs.com/e/2db23191ea07b1e540afcc611cf3fbc0',
     thumbnailUrl: '/images/elephant-rock.webp',
     region: { en: 'AlUla', ar: 'العلا' },
     category: 'site',
@@ -54,7 +55,6 @@ export const curatedLocations: CuratedLocation[] = [
       en: 'A clay and mud-brick fortress in the heart of Riyadh, Al Masmak played a pivotal role in the recapture of Riyadh in 1902 by King Abdulaziz. Today it stands as a museum celebrating the unification of Saudi Arabia and its rich history.',
       ar: 'حصن من الطين والطوب اللبن في قلب الرياض، لعب المصمك دوراً محورياً في استعادة الرياض عام 1902 على يد الملك عبد العزيز. يقف اليوم كمتحف يحتفي بتوحيد المملكة العربية السعودية وتاريخها العريق.',
     },
-    skyboxUrl: 'https://skybox.blockadelabs.com/e/e05a1fc9d611500155fb20ef89a79f07',
     thumbnailUrl: '/images/masmak-fort.webp',
     region: { en: 'Riyadh', ar: 'الرياض' },
     category: 'museum',
@@ -72,7 +72,6 @@ export const curatedLocations: CuratedLocation[] = [
       en: 'An immersive museum experience showcasing Saudi Arabia\'s rich cultural heritage through curated exhibitions of traditional artifacts, historical documents, and interactive displays spanning centuries of Arabian history.',
       ar: 'تجربة متحفية غامرة تعرض التراث الثقافي الغني للمملكة العربية السعودية من خلال معارض منتقاة للقطع الأثرية التقليدية والوثائق التاريخية والعروض التفاعلية التي تمتد لقرون من التاريخ العربي.',
     },
-    skyboxUrl: 'https://skybox.blockadelabs.com/e/65f78fd0cf14059c6a416a2c0e9b38e5',
     thumbnailUrl: '/images/heritage-museum.webp',
     region: { en: 'Riyadh', ar: 'الرياض' },
     category: 'museum',
@@ -89,7 +88,6 @@ export const curatedLocations: CuratedLocation[] = [
       en: 'The birthplace of the first Saudi state, Diriyah\'s At-Turaif district is a UNESCO World Heritage site featuring stunning Najdi mud-brick architecture. This historic district tells the story of the founding of a nation and its enduring cultural legacy.',
       ar: 'مسقط رأس الدولة السعودية الأولى، حي الطريف في الدرعية موقع تراث عالمي لليونسكو يتميز بعمارة نجدية مذهلة من الطوب اللبن. يروي هذا الحي التاريخي قصة تأسيس أمة وإرثها الثقافي الخالد.',
     },
-    skyboxUrl: 'https://skybox.blockadelabs.com/e/0a4d10be1c7fa7d1f725662e85b9f8e8',
     thumbnailUrl: '/images/diriyah.webp',
     region: { en: 'Riyadh', ar: 'الرياض' },
     category: 'site',
@@ -107,7 +105,6 @@ export const curatedLocations: CuratedLocation[] = [
       en: 'Explore the ancient heritage ruins of AlUla, where centuries of civilization have left their mark on the sandstone landscape. From Nabataean tombs to Lihyanite sanctuaries, these ruins represent one of the most significant archaeological sites in the Arabian Peninsula.',
       ar: 'استكشف الآثار التراثية القديمة في العلا، حيث تركت قرون من الحضارة بصماتها على المشهد الطبيعي من الحجر الرملي. من المقابر النبطية إلى المعابد اللحيانية، تمثل هذه الآثار أحد أهم المواقع الأثرية في شبه الجزيرة العربية.',
     },
-    skyboxUrl: 'https://skybox.blockadelabs.com/e/2598db62d91bd2972427aa8b2a3e44f1',
     thumbnailUrl: '/images/alula-ruins.webp',
     region: { en: 'AlUla', ar: 'العلا' },
     category: 'site',
@@ -125,7 +122,6 @@ export const curatedLocations: CuratedLocation[] = [
       en: 'A dramatic natural escarpment northwest of Riyadh offering breathtaking panoramic views across an endless, uninterrupted expanse of ancient seabed. The sheer cliffs drop hundreds of meters, creating one of the most awe-inspiring natural viewpoints in Saudi Arabia.',
       ar: 'جرف طبيعي دراماتيكي شمال غرب الرياض يوفر مناظر بانورامية خلابة عبر امتداد لا نهائي من قاع البحر القديم. تنخفض المنحدرات الشاهقة مئات الأمتار، مما يخلق واحدة من أكثر نقاط المراقبة الطبيعية إثارة للإعجاب في المملكة العربية السعودية.',
     },
-    skyboxUrl: 'https://skybox.blockadelabs.com/e/6276b22961c42d74fc4735fc6da1951e',
     thumbnailUrl: '/images/edge-of-world.webp',
     region: { en: 'Riyadh', ar: 'الرياض' },
     category: 'site',
@@ -143,8 +139,8 @@ export const curatedLocations: CuratedLocation[] = [
       en: 'The first mosque built in Islam, Quba Mosque holds immense spiritual significance. Located in Madinah, this beautifully renovated mosque continues to be a place of worship and pilgrimage, its white marble architecture gleaming under the Arabian sun.',
       ar: 'أول مسجد بُني في الإسلام، يحمل مسجد قباء أهمية روحية هائلة. يقع في المدينة المنورة، ويستمر هذا المسجد المُجدد بشكل جميل كمكان للعبادة والحج، تتألق عمارته من الرخام الأبيض تحت شمس الجزيرة العربية.',
     },
-    skyboxUrl: 'https://skybox.blockadelabs.com/e/7af03bf78b43d7bb16984e077425bdb7',
     thumbnailUrl: '/images/quba-mosque.webp',
+    placeholderImage: true,
     region: { en: 'Madinah', ar: 'المدينة المنورة' },
     category: 'site',
     type: 'religious',
@@ -160,7 +156,6 @@ export const curatedLocations: CuratedLocation[] = [
       en: 'A vision of the future, NEOM represents Saudi Arabia\'s bold ambition to build a new model for sustainable living. This megaproject on the Red Sea coast aims to redefine how cities function, integrating cutting-edge technology with breathtaking natural landscapes.',
       ar: 'رؤية للمستقبل، تمثل نيوم طموح المملكة العربية السعودية الجريء لبناء نموذج جديد للعيش المستدام. يهدف هذا المشروع العملاق على ساحل البحر الأحمر إلى إعادة تعريف كيفية عمل المدن، بدمج التكنولوجيا المتطورة مع المناظر الطبيعية الخلابة.',
     },
-    skyboxUrl: 'https://skybox.blockadelabs.com/e/5beb06c2e969a43c82dfacb538a35206',
     thumbnailUrl: '/images/neom.webp',
     region: { en: 'Tabuk', ar: 'تبوك' },
     category: 'site',
@@ -177,7 +172,6 @@ export const curatedLocations: CuratedLocation[] = [
       en: 'A hidden natural wonder in the Jizan region, Wadi Lajab is a dramatic canyon with towering cliffs, flowing streams, and lush vegetation. This breathtaking gorge offers a stark contrast to the typical desert landscape, revealing Saudi Arabia\'s incredible geographic diversity.',
       ar: 'أعجوبة طبيعية مخفية في منطقة جازان، وادي لجب هو وادٍ دراماتيكي بمنحدرات شاهقة وجداول متدفقة ونباتات خضراء كثيفة. يقدم هذا الوادي الخلاب تناقضاً صارخاً مع المشهد الصحراوي النموذجي، كاشفاً عن التنوع الجغرافي المذهل للمملكة العربية السعودية.',
     },
-    skyboxUrl: 'https://skybox.blockadelabs.com/e/090b33baec16087913097d368a40adcc',
     thumbnailUrl: '/images/wadi-lajab.webp',
     region: { en: 'Jizan', ar: 'جازان' },
     category: 'site',
@@ -194,7 +188,6 @@ export const curatedLocations: CuratedLocation[] = [
       en: 'The highest point in Saudi Arabia, Al Soudah offers stunning mountain vistas, cool climate, and rich biodiversity. The terraced agriculture and traditional stone villages of the Asir region create a unique cultural landscape unlike anywhere else in the Kingdom.',
       ar: 'أعلى نقطة في المملكة العربية السعودية، توفر السودة مناظر جبلية مذهلة ومناخاً بارداً وتنوعاً بيولوجياً غنياً. تخلق الزراعة المدرجة والقرى الحجرية التقليدية في منطقة عسير مشهداً ثقافياً فريداً لا مثيل له في أي مكان آخر في المملكة.',
     },
-    skyboxUrl: 'https://skybox.blockadelabs.com/e/2c69bf2f71437933b026009631ffb5d4',
     thumbnailUrl: '/images/al-soudah.webp',
     region: { en: 'Abha', ar: 'أبها' },
     category: 'site',
@@ -212,6 +205,7 @@ export const curatedLocations: CuratedLocation[] = [
       ar: 'جزء من مركز الملك عبدالعزيز التاريخي في الرياض، يروي المتحف الوطني قصة الجزيرة العربية عبر قاعاته؛ من عصور ما قبل التاريخ والممالك القديمة إلى عصر النبوة وتوحيد المملكة.',
     },
     thumbnailUrl: '/images/national-museum.webp',
+    placeholderImage: true,
     region: { en: 'Riyadh', ar: 'الرياض' },
     category: 'museum',
     type: 'cultural',

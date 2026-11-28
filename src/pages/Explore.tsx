@@ -1,4 +1,5 @@
 import { useState, useMemo } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import Navigation from '@/components/Navigation';
 import HeritageMap from '@/components/HeritageMap';
 import SkyboxModal from '@/components/SkyboxModal';
@@ -16,7 +17,12 @@ const FILTERS: { id: Filter; label: { ar: string; en: string } }[] = [
 
 const Explore = () => {
   const { isRTL } = useLanguage();
-  const [selectedLocationId, setSelectedLocationId] = useState<string | null>(null);
+  const [searchParams] = useSearchParams();
+  // Deep link support: /explore?site=<id> opens that location directly.
+  const [selectedLocationId, setSelectedLocationId] = useState<string | null>(() => {
+    const id = searchParams.get('site');
+    return id && curatedLocations.some((l) => l.id === id) ? id : null;
+  });
   const [skyboxOpen, setSkyboxOpen] = useState(false);
   const [filter, setFilter] = useState<Filter>('all');
 

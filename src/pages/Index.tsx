@@ -1,39 +1,31 @@
 import { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
-import { MapPin, ArrowRight, ArrowLeft, Play, Crown } from 'lucide-react';
+import { Link, useNavigate } from 'react-router-dom';
+import { MapPin, ArrowRight, ArrowLeft, Info, Crown } from 'lucide-react';
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
-import SkyboxModal from '@/components/SkyboxModal';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { curatedLocations, hasTour, type CuratedLocation } from '@/data/tourLocations';
+import { curatedLocations } from '@/data/tourLocations';
 
-// Hero and featured cards only use locations that already have a 360° tour.
-const tourLocations = curatedLocations.filter(hasTour);
+// Hero and featured cards only use locations that have a real photo.
+const showcaseLocations = curatedLocations.filter((loc) => !loc.placeholderImage);
+const exploreLink = (id: string) => `/explore?site=${encodeURIComponent(id)}`;
 
 const Index = () => {
   const { isRTL } = useLanguage();
   const Arrow = isRTL ? ArrowLeft : ArrowRight;
   
   const [activeBgIndex, setActiveBgIndex] = useState(0);
-  const [modalOpen, setModalOpen] = useState(false);
-  const [selectedLocation, setSelectedLocation] = useState<CuratedLocation | null>(null);
+  const navigate = useNavigate();
 
   // Background rotation
   useEffect(() => {
-    if (modalOpen) return;
     const interval = setInterval(() => {
-      setActiveBgIndex((prev) => (prev + 1) % tourLocations.length);
+      setActiveBgIndex((prev) => (prev + 1) % showcaseLocations.length);
     }, 6000);
     return () => clearInterval(interval);
-  }, [modalOpen]);
+  }, []);
 
-  const openSkybox = (location: CuratedLocation) => {
-    if (!hasTour(location)) return;
-    setSelectedLocation(location);
-    setModalOpen(true);
-  };
-
-  const featuredLocations = tourLocations.filter((loc) => loc.featured).slice(0, 3);
+  const featuredLocations = showcaseLocations.filter((loc) => loc.featured).slice(0, 3);
 
   return (
     <div className="bg-[#F5F0E8] min-h-screen" dir={isRTL ? 'rtl' : 'ltr'}>
@@ -41,7 +33,7 @@ const Index = () => {
 
       {/* HERO SECTION */}
       <section className="relative h-screen min-h-[600px] w-full overflow-hidden flex flex-col justify-center -mt-[80px] pt-[80px]">
-        {tourLocations.map((loc, idx) => (
+        {showcaseLocations.map((loc, idx) => (
           <div
             key={loc.id}
             className={`absolute inset-0 transition-opacity duration-1000 ${
@@ -89,11 +81,11 @@ const Index = () => {
                 <Arrow className="w-4 h-4" />
               </Link>
               <button
-                onClick={() => openSkybox(tourLocations[activeBgIndex])}
+                onClick={() => navigate(exploreLink(showcaseLocations[activeBgIndex].id))}
                 className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 text-white font-semibold px-8 py-4 rounded-full transition-all"
               >
-                <Play className="w-4 h-4 fill-current" />
-                {isRTL ? 'شاهد الموقع الحالي' : 'View Current Site'}
+                <Info className="w-4 h-4" />
+                {isRTL ? 'تعرّف على هذا الموقع' : 'About this site'}
               </button>
             </div>
           </div>
@@ -144,7 +136,7 @@ const Index = () => {
             <div
               key={site.id}
               className="group relative h-[400px] rounded-3xl overflow-hidden cursor-pointer shadow-lg"
-              onClick={() => openSkybox(site)}
+              onClick={() => navigate(exploreLink(site.id))}
             >
               <img
                 src={site.thumbnailUrl}
@@ -156,9 +148,7 @@ const Index = () => {
               <div className="absolute inset-0 bg-gradient-to-t from-[#2D2118] via-[#2D2118]/40 to-transparent opacity-90 group-hover:opacity-80 transition-opacity" />
               
               <div className="absolute top-6 left-6 right-6 flex justify-between items-start">
-                <span className="bg-black/50 backdrop-blur-md text-white text-xs font-bold px-3 py-1.5 rounded-full border border-white/20">
-                  360°
-                </span>
+                <span />
                 <span className="bg-[#B8945F]/90 text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-lg">
                   {isRTL ? site.region.ar : site.region.en}
                 </span>
@@ -170,8 +160,8 @@ const Index = () => {
                   {isRTL ? site.description.ar : site.description.en}
                 </p>
                 <div className="inline-flex items-center gap-2 text-[#E8C97A] font-semibold text-sm">
-                  <Play className="w-4 h-4 fill-current" />
-                  {isRTL ? 'بدء التجربة' : 'Start Experience'}
+                  <MapPin className="w-4 h-4" />
+                  {isRTL ? 'اعرض على الخريطة' : 'View on map'}
                 </div>
               </div>
             </div>
@@ -225,15 +215,6 @@ const Index = () => {
 
       <Footer />
 
-      {/* Skybox Modal for quick viewing from home page */}
-      {selectedLocation && hasTour(selectedLocation) && (
-        <SkyboxModal
-          isOpen={modalOpen}
-          onClose={() => setModalOpen(false)}
-          skyboxUrl={selectedLocation.skyboxUrl}
-          locationTitle={isRTL ? selectedLocation.title.ar : selectedLocation.title.en}
-        />
-      )}
     </div>
   );
 };
