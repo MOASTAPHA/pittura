@@ -5,7 +5,10 @@ import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
 import SkyboxModal from '@/components/SkyboxModal';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { curatedLocations } from '@/data/tourLocations';
+import { curatedLocations, hasTour, type CuratedLocation } from '@/data/tourLocations';
+
+// Hero and featured cards only use locations that already have a 360° tour.
+const tourLocations = curatedLocations.filter(hasTour);
 
 const Index = () => {
   const { isRTL } = useLanguage();
@@ -13,23 +16,24 @@ const Index = () => {
   
   const [activeBgIndex, setActiveBgIndex] = useState(0);
   const [modalOpen, setModalOpen] = useState(false);
-  const [selectedLocation, setSelectedLocation] = useState<typeof curatedLocations[0] | null>(null);
+  const [selectedLocation, setSelectedLocation] = useState<CuratedLocation | null>(null);
 
   // Background rotation
   useEffect(() => {
     if (modalOpen) return;
     const interval = setInterval(() => {
-      setActiveBgIndex((prev) => (prev + 1) % curatedLocations.length);
+      setActiveBgIndex((prev) => (prev + 1) % tourLocations.length);
     }, 6000);
     return () => clearInterval(interval);
   }, [modalOpen]);
 
-  const openSkybox = (location: typeof curatedLocations[0]) => {
+  const openSkybox = (location: CuratedLocation) => {
+    if (!hasTour(location)) return;
     setSelectedLocation(location);
     setModalOpen(true);
   };
 
-  const featuredLocations = curatedLocations.filter(loc => loc.featured).slice(0, 3);
+  const featuredLocations = tourLocations.filter((loc) => loc.featured).slice(0, 3);
 
   return (
     <div className="bg-[#F5F0E8] min-h-screen" dir={isRTL ? 'rtl' : 'ltr'}>
@@ -37,7 +41,7 @@ const Index = () => {
 
       {/* HERO SECTION */}
       <section className="relative h-screen min-h-[600px] w-full overflow-hidden flex flex-col justify-center -mt-[80px] pt-[80px]">
-        {curatedLocations.map((loc, idx) => (
+        {tourLocations.map((loc, idx) => (
           <div
             key={loc.id}
             className={`absolute inset-0 transition-opacity duration-1000 ${
@@ -64,14 +68,14 @@ const Index = () => {
         <div className="relative z-10 px-6 max-w-7xl mx-auto w-full">
           <div className="max-w-3xl">
             <span className="text-[#E8C97A] text-xs md:text-sm tracking-[0.4em] uppercase mb-4 block font-bold">
-              {isRTL ? 'متحف التراث السعودي الرقمي' : 'The Saudi Digital Heritage Museum'}
+              {isRTL ? 'منصة التراث السعودي الرقمية' : 'The Saudi Digital Heritage Platform'}
             </span>
             <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold text-white leading-tight drop-shadow-2xl mb-6 font-playfair">
               {isRTL ? 'تراث يُروى.' : 'Heritage, told.'}
             </h1>
             <p className="max-w-xl text-white/80 text-lg md:text-xl leading-relaxed mb-10 font-light">
               {isRTL
-                ? 'استكشف أعظم المواقع التاريخية والطبيعية في المملكة العربية السعودية من خلال تجارب بانورامية 360° غامرة.'
+                ? 'المواقع الأثرية والمتاحف السعودية في خريطة واحدة، بمعلومات موثوقة وجولات 360° لمواقع مختارة.'
                 : 'Explore the greatest historical and natural sites of Saudi Arabia through immersive 360° panoramic experiences.'}
             </p>
 
@@ -85,7 +89,7 @@ const Index = () => {
                 <Arrow className="w-4 h-4" />
               </Link>
               <button
-                onClick={() => openSkybox(curatedLocations[activeBgIndex])}
+                onClick={() => openSkybox(tourLocations[activeBgIndex])}
                 className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 text-white font-semibold px-8 py-4 rounded-full transition-all"
               >
                 <Play className="w-4 h-4 fill-current" />
@@ -109,7 +113,7 @@ const Index = () => {
           </h2>
           <p className="text-[#5C4A2E] text-lg leading-relaxed max-w-2xl mx-auto">
             {isRTL
-              ? 'بيتورا منصة رقمية متميزة تقدم تجارب افتراضية للمواقع التراثية السعودية التي لا تُنسى. ندمج التكنولوجيا مع الثقافة لتقديم رحلة بصرية غنية لا مثيل لها.'
+              ? 'المعلومات الثقافية في المملكة متفرقة وصعبة الوصول. بيتورا تجمعها في منصة واحدة: خريطة تفاعلية، وصفحات منظمة لكل موقع ومتحف، وجولات 360° تُضاف تدريجياً.'
               : 'Pittura is a premium digital platform offering virtual experiences of unforgettable Saudi heritage sites. We merge technology with culture to deliver an unparalleled rich visual journey.'}
           </p>
         </div>
@@ -130,7 +134,7 @@ const Index = () => {
             to="/explore"
             className="inline-flex items-center gap-2 text-[#3D2E1A] font-bold hover:text-[#B8945F] transition-colors border-b-2 border-transparent hover:border-[#B8945F] pb-1"
           >
-            {isRTL ? 'جميع الوجهات (10)' : 'All Destinations (10)'}
+            {isRTL ? `جميع الوجهات (${curatedLocations.length})` : `All Destinations (${curatedLocations.length})`}
             <Arrow className="w-4 h-4" />
           </Link>
         </div>
@@ -145,6 +149,8 @@ const Index = () => {
               <img
                 src={site.thumbnailUrl}
                 alt={isRTL ? site.title.ar : site.title.en}
+                loading="lazy"
+                decoding="async"
                 className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#2D2118] via-[#2D2118]/40 to-transparent opacity-90 group-hover:opacity-80 transition-opacity" />
@@ -220,7 +226,7 @@ const Index = () => {
       <Footer />
 
       {/* Skybox Modal for quick viewing from home page */}
-      {selectedLocation && (
+      {selectedLocation && hasTour(selectedLocation) && (
         <SkyboxModal
           isOpen={modalOpen}
           onClose={() => setModalOpen(false)}

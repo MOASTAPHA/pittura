@@ -1,5 +1,4 @@
-import { Navigation } from 'lucide-react'; // this was imported incorrectly in the old one, but wait, Navigation is a component.
-import { default as NavigationComponent } from '@/components/Navigation';
+import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
 import { motion } from 'framer-motion';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -11,13 +10,13 @@ const About = () => {
 
   return (
     <div className="bg-[#F5F0E8] min-h-screen" dir={isRTL ? 'rtl' : 'ltr'}>
-      <NavigationComponent />
+      <Navigation />
       
       <div className="relative bg-[#3D2E1A] h-[50vh] min-h-[400px] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0">
           <img 
-            src="/images/heritage-museum.png" 
-            alt="Museum hall" 
+            src="/images/heritage-museum.webp" 
+            alt="" 
             className="w-full h-full object-cover opacity-20"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#F5F0E8] to-transparent" />
@@ -27,7 +26,7 @@ const About = () => {
             {isRTL ? 'قصتنا' : 'Our Story'}
           </span>
           <h1 className="text-5xl md:text-7xl font-bold text-white mb-6 font-playfair">
-            {isRTL ? 'عن المتحف' : 'About the Museum'}
+            {isRTL ? 'عن بيتورا' : 'About Pittura'}
           </h1>
           <p className="text-xl text-white/80 font-light">
             {isRTL ? 'حفظ الذاكرة الوطنية في عالم رقمي' : 'Preserving national memory in a digital world'}
@@ -51,8 +50,8 @@ const About = () => {
             <div className="space-y-6 text-[#5C4A2E] text-lg leading-relaxed">
               <p>
                 {isRTL 
-                  ? 'بيتورا هو متحف رقمي رائد مكرس للحفاظ على التراث الثقافي للمملكة العربية السعودية من خلال التكنولوجيا المبتكرة. نحن نجمع بين التقاليد والابتكار لجعل كنوزنا الثقافية متاحة للعالم أجمع.'
-                  : 'Pittura is a pioneering digital museum dedicated to preserving Saudi Arabia\'s cultural heritage through innovative technology. We merge tradition and innovation to make our cultural treasures accessible to the entire world.'}
+                  ? 'بيتورا منصة رقمية تجمع المواقع الأثرية والمتاحف في المملكة العربية السعودية في واجهة واحدة سهلة. نعالج تشتّت المعلومات الثقافية بخريطة تفاعلية ومحتوى منظم وموثوق، مع جولات 360° تُضاف تدريجياً.'
+                  : 'Pittura is a digital platform that brings Saudi Arabia\'s heritage sites and museums into one simple interface. We tackle fragmented cultural information with an interactive map and structured, reliable content, adding 360° tours gradually.'}
               </p>
               <p>
                 {isRTL 
@@ -71,8 +70,8 @@ const About = () => {
           >
             <div className="rounded-3xl overflow-hidden shadow-2xl relative">
               <img 
-                src="/images/heritage-museum.png" 
-                alt="Museum vision" 
+                src="/images/heritage-museum.webp" 
+                alt="" 
                 className="w-full h-[500px] object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#3D2E1A]/60 to-transparent" />
@@ -88,7 +87,7 @@ const About = () => {
           viewport={{ once: true }}
         >
           <h2 className="text-3xl md:text-4xl font-bold text-[#3D2E1A] mb-6 font-playfair">
-            {isRTL ? 'فكرة المتحف' : 'The Concept'}
+            {isRTL ? 'الفكرة' : 'The Concept'}
           </h2>
           <p className="text-[#5C4A2E] text-lg leading-relaxed">
             {isRTL 

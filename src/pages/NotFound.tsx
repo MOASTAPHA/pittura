@@ -24,7 +24,7 @@ const NotFound = () => {
 
   return (
     <div className={isRTL ? 'rtl' : ''}>
-      <Navigation isRTL={isRTL} />
+      <Navigation />
       
       <div className="museum-container min-h-[70vh] flex flex-col items-center justify-center text-center py-16">
         <h1 className="text-6xl md:text-8xl font-bold mb-6 text-museum-brown">
@@ -46,14 +46,14 @@ const NotFound = () => {
             </Link>
           </Button>
           <Button variant="outline" asChild>
-            <Link to="/artifacts">
-              {isRTL ? 'استكشف القطع الأثرية' : 'Explore Artifacts'}
+            <Link to="/explore">
+              {isRTL ? 'استكشف الخريطة' : 'Explore the map'}
             </Link>
           </Button>
         </div>
       </div>
       
-      <Footer isRTL={isRTL} />
+      <Footer />
     </div>
   );
 };

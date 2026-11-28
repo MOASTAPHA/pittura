@@ -62,7 +62,7 @@ const Checkout = () => {
               <Button onClick={handlePay} className="bg-[#B8945F] hover:bg-[#A57D4A] text-white rounded-full" disabled={processing}>
                 {processing ? (isRTL ? 'جارٍ المعالجة...' : 'Processing...') : (isRTL ? 'ادفع الآن (تجريبي)' : 'Pay Now (mock)')}
               </Button>
-              <Link to="/auctions" className="ml-2"><Button variant="outline">{isRTL ? 'إلغاء' : 'Cancel'}</Button></Link>
+              <Link to="/membership" className="ml-2"><Button variant="outline">{isRTL ? 'إلغاء' : 'Cancel'}</Button></Link>
             </div>
           </div>
         ) : (
@@ -71,7 +71,7 @@ const Checkout = () => {
             <p className="mb-4">{isRTL ? 'معرّف المعاملة:' : 'Transaction ID:'} <span className="font-mono">{transactionId}</span></p>
             <p className="text-muted-foreground mb-6">{isRTL ? 'ستتلقى رسالة تأكيد (وهمي) عبر البريد الإلكتروني.' : 'You will receive a mock confirmation email.'}</p>
             <div className="flex justify-center gap-4">
-              <Link to="/auctions"><Button>{isRTL ? 'العودة إلى المزادات' : 'Back to Auctions'}</Button></Link>
+              <Link to="/explore"><Button>{isRTL ? 'ابدأ الاستكشاف' : 'Start exploring'}</Button></Link>
             </div>
           </div>
         )}

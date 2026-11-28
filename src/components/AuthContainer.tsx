@@ -26,7 +26,7 @@ const AuthContainer = ({
               {isRTL ? 'بيتورا' : 'Pittura'}
             </Link>
             <p className="text-sm text-muted-foreground mt-1">
-              {isRTL ? 'متحف المملكة الرقمي' : 'The Digital Art Museum'}
+              {isRTL ? 'منصة التراث السعودي' : 'Saudi Heritage Platform'}
             </p>
           </div>
           
@@ -55,7 +55,7 @@ const AuthContainer = ({
         </div>
       </div>
       
-      <div className="hidden md:block md:w-1/2 bg-cover bg-center" style={{ backgroundImage: "url('/images/heritage-museum.png')" }}>
+      <div className="hidden md:block md:w-1/2 bg-cover bg-center" style={{ backgroundImage: "url('/images/heritage-museum.webp')" }}>
         <div className="h-full w-full bg-museum-brown/40 flex items-center justify-center p-12">
           <div className="text-white max-w-md">
             <h2 className="text-3xl font-bold mb-4">
@@ -66,8 +66,8 @@ const AuthContainer = ({
             </h2>
             <p className="mb-6">
               {isRTL
-                ? 'انضم إلينا في رحلة عبر تاريخ المملكة العربية السعودية، واستكشف القطع الأثرية النادرة والمعالم الثقافية في متحفنا الرقمي.'
-                : 'Join us on a journey through history, explore rare artworks and cultural masterpieces in our digital museum.'
+                ? 'انضم إلينا في رحلة عبر تاريخ المملكة العربية السعودية، واستكشف مواقعها الأثرية ومتاحفها في مكان واحد.'
+                : 'Join us on a journey through Saudi history, exploring its heritage sites and museums in one place.'
               }
             </p>
           </div>

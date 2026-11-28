@@ -36,8 +36,8 @@ const Footer = () => {
             </Link>
             <p className="text-white/60 text-sm leading-relaxed mb-6">
               {isRTL 
-                ? 'متحف التراث السعودي الرقمي. نحفظ الذاكرة الوطنية ونجعل كنوزنا الثقافية في متناول العالم من خلال تجارب بانورامية غامرة.'
-                : 'The Saudi Digital Heritage Museum. Preserving national memory and making our cultural treasures accessible to the world through immersive panoramic experiences.'}
+                ? 'منصة رقمية تجمع المواقع الأثرية والمتاحف السعودية في مكان واحد: خريطة تفاعلية، ومعلومات موثوقة، وجولات 360° لمواقع مختارة.'
+                : 'A digital platform bringing Saudi heritage sites and museums into one place: an interactive map, reliable information, and 360° tours for selected locations.'}
             </p>
             <div className="flex gap-4">
               <a href="#" className="w-10 h-10 rounded-full bg-white/5 hover:bg-[#B8945F] flex items-center justify-center transition-colors">

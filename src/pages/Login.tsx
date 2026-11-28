@@ -42,8 +42,8 @@ const Login = () => {
     toast({
       title: isRTL ? 'تم تسجيل الدخول بنجاح' : 'Login Successful',
       description: isRTL 
-        ? 'مرحبًا بك في متحف بيتورا الرقمي'
-        : 'Welcome to Pittura Digital Museum',
+        ? 'مرحبًا بك في بيتورا'
+        : 'Welcome to Pittura',
     });
   };
 
@@ -51,8 +51,8 @@ const Login = () => {
     <AuthContainer
       title={isRTL ? 'تسجيل الدخول إلى حسابك' : 'Login to Your Account'}
       subtitle={isRTL 
-        ? 'أدخل بياناتك أدناه للوصول إلى متحفنا الرقمي'
-        : 'Enter your credentials below to access our digital museum'
+        ? 'أدخل بياناتك للمتابعة'
+        : 'Enter your details to continue'
       }
       isRTL={isRTL}
       authType="login"

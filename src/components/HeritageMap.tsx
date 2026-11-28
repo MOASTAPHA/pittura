@@ -1,19 +1,11 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useMemo } from 'react';
 import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import L from 'leaflet';
 import { MapPin } from 'lucide-react';
 import ReactDOMServer from 'react-dom/server';
 
-// Fix for default marker icon in react-leaflet
-delete (L.Icon.Default.prototype as any)._getIconUrl;
-L.Icon.Default.mergeOptions({
-  iconRetinaUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-icon-2x.png',
-  iconUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-icon.png',
-  shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-shadow.png',
-});
-
-// Custom icon using lucide-react MapPin
+// Custom icon using lucide-react MapPin (all markers use divIcons, so Leaflet's default image icons are never loaded)
 const createCustomIcon = (isSelected: boolean) => {
   const color = isSelected ? '#B8945F' : '#3D2E1A';
   const size = isSelected ? 48 : 36;
@@ -48,27 +40,30 @@ interface HeritageMapProps {
   isRTL?: boolean;
 }
 
-// Component to handle map view updates when selection changes
-const MapUpdater = ({ center, zoom }: { center: [number, number]; zoom: number }) => {
+// Built once: rendering icons to HTML on every render is wasteful.
+const ICONS = { normal: createCustomIcon(false), selected: createCustomIcon(true) };
+
+// Flies only when the target actually changes (lat/lng/zoom as primitives),
+// not on every parent re-render such as a language switch.
+const MapUpdater = ({ lat, lng, zoom }: { lat: number; lng: number; zoom: number }) => {
   const map = useMap();
   useEffect(() => {
-    map.flyTo(center, zoom, { duration: 1.5 });
-  }, [center, zoom, map]);
+    map.flyTo([lat, lng], zoom, { duration: 1.5 });
+  }, [lat, lng, zoom, map]);
   return null;
 };
 
+const DEFAULT_CENTER: [number, number] = [23.8859, 45.0792];
+
 const HeritageMap = ({ sites, selectedId, onSelect, isRTL = false }: HeritageMapProps) => {
-  // Default center of Saudi Arabia
-  const defaultCenter: [number, number] = [23.8859, 45.0792];
-  
-  const selectedSite = sites.find(s => s.id === selectedId);
-  const center = selectedSite ? selectedSite.coords : defaultCenter;
+  const selectedSite = useMemo(() => sites.find((s) => s.id === selectedId), [sites, selectedId]);
+  const [lat, lng] = selectedSite ? selectedSite.coords : DEFAULT_CENTER;
   const zoom = selectedSite ? 12 : 6;
 
   return (
     <div className="w-full h-full relative" dir="ltr"> {/* Leaflet needs ltr */}
       <MapContainer 
-        center={defaultCenter} 
+        center={DEFAULT_CENTER} 
         zoom={6} 
         style={{ width: '100%', height: '100%' }}
         zoomControl={false}
@@ -79,13 +74,13 @@ const HeritageMap = ({ sites, selectedId, onSelect, isRTL = false }: HeritageMap
           url="https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png"
         />
         
-        <MapUpdater center={center} zoom={zoom} />
+        <MapUpdater lat={lat} lng={lng} zoom={zoom} />
 
         {sites.map(site => (
           <Marker 
             key={site.id}
             position={site.coords}
-            icon={createCustomIcon(selectedId === site.id)}
+            icon={selectedId === site.id ? ICONS.selected : ICONS.normal}
             eventHandlers={{
               click: () => onSelect(site.id)
             }}

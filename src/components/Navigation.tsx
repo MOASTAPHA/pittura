@@ -6,9 +6,8 @@ import LanguageSwitcher from './LanguageSwitcher';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { useLanguage } from '@/contexts/LanguageContext';
 
-const Navigation = ({ isRTL: isRTLProp }: { isRTL?: boolean } = {}) => {
-  const { isRTL: ctxRTL } = useLanguage();
-  const isRTL = isRTLProp ?? ctxRTL;
+const Navigation = () => {
+  const { isRTL } = useLanguage();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [logoError, setLogoError] = useState(false);
@@ -28,8 +27,7 @@ const Navigation = ({ isRTL: isRTLProp }: { isRTL?: boolean } = {}) => {
   const navLinks = [
     { to: '/', label: { en: 'Home', ar: 'الرئيسية' } },
     { to: '/explore', label: { en: 'Explore', ar: 'استكشف' } },
-    { to: '/auctions', label: { en: 'Auctions', ar: 'المزادات' } },
-    { to: '/about', label: { en: 'About', ar: 'عن المتحف' } },
+    { to: '/about', label: { en: 'About', ar: 'عن بيتورا' } },
     { to: '/contact', label: { en: 'Contact', ar: 'اتصل بنا' } },
     { to: '/membership', label: { en: 'Membership', ar: 'العضويات' } },
   ];
@@ -57,7 +55,7 @@ const Navigation = ({ isRTL: isRTLProp }: { isRTL?: boolean } = {}) => {
               {isRTL ? 'بيتورا' : 'Pittura'}
             </span>
             <span className="text-[10px] font-bold tracking-widest text-[#B8945F] uppercase mt-1">
-              {isRTL ? 'متحف التراث' : 'Heritage'}
+              {isRTL ? 'منصة التراث' : 'Heritage'}
             </span>
           </div>
         </Link>
