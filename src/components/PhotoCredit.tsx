@@ -14,7 +14,8 @@ interface Props {
 }
 
 /** CC attribution line: "Photo: Author · License" linking to the source and license. */
-const PhotoCredit = ({ credit, isRTL, className = '' }: Props) => {
+// Always rendered LTR in English: author names and licenses are Latin-script.
+const PhotoCredit = ({ credit, className = '' }: Props) => {
   if (!credit) return null;
   return (
     <p
@@ -22,7 +23,7 @@ const PhotoCredit = ({ credit, isRTL, className = '' }: Props) => {
       className={`text-[10px] leading-tight text-white/75 [text-shadow:0_1px_2px_rgba(0,0,0,0.6)] ${className}`}
       onClick={(e) => e.stopPropagation()}
     >
-      <span>{isRTL ? 'صورة: ' : 'Photo: '}</span>
+      <span>Photo: </span>
       <a href={credit.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline-offset-2 hover:underline">
         {credit.author}
       </a>
