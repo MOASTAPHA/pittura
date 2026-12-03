@@ -182,7 +182,7 @@ const Explore = () => {
               <PhotoCredit
                 credit={selectedLocation.photoCredit}
                 isRTL={isRTL}
-                className={`absolute top-6 ${isRTL ? 'right-6' : 'left-6'} max-w-[70%]`}
+                className={`absolute bottom-2 ${isRTL ? 'right-8' : 'left-8'} max-w-[85%]`}
               />
               
               <button

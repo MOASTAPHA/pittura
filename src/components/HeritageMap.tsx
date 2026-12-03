@@ -70,8 +70,11 @@ const HeritageMap = ({ sites, selectedId, onSelect, isRTL = false }: HeritageMap
         className="z-0"
       >
         <TileLayer
-          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
-          url="https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png"
+          // CARTO basemaps now require an API key; standard OSM tiles are keyless
+          // (fine for MVP traffic under the OSM tile usage policy).
+          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+          url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+          maxZoom={19}
         />
         
         <MapUpdater lat={lat} lng={lng} zoom={zoom} />
