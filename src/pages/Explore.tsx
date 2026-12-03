@@ -6,6 +6,7 @@ import SkyboxModal from '@/components/SkyboxModal';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { MapPin, X, Play, Info, Clock, Landmark, Building2, CalendarDays, Ticket } from 'lucide-react';
 import { curatedLocations, hasTour, type LocationCategory } from '@/data/tourLocations';
+import PhotoCredit, { handleImageError } from '@/components/PhotoCredit';
 
 type Filter = 'all' | LocationCategory;
 
@@ -125,6 +126,7 @@ const Explore = () => {
                       alt={isRTL ? site.title.ar : site.title.en}
                       loading="lazy"
                       decoding="async"
+                      onError={handleImageError}
                       className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                     />
                     {site.featured && (
@@ -173,9 +175,15 @@ const Explore = () => {
               <img
                 src={selectedLocation.thumbnailUrl}
                 alt={isRTL ? selectedLocation.title.ar : selectedLocation.title.en}
+                onError={handleImageError}
                 className="w-full h-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+              <PhotoCredit
+                credit={selectedLocation.photoCredit}
+                isRTL={isRTL}
+                className={`absolute top-6 ${isRTL ? 'right-6' : 'left-6'} max-w-[70%]`}
+              />
               
               <button
                 onClick={() => setSelectedLocationId(null)}

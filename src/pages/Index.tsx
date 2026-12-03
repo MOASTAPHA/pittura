@@ -5,6 +5,7 @@ import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { curatedLocations } from '@/data/tourLocations';
+import PhotoCredit, { handleImageError } from '@/components/PhotoCredit';
 
 // Hero and featured cards only use locations that have a real photo.
 const showcaseLocations = curatedLocations.filter((loc) => !loc.placeholderImage);
@@ -43,6 +44,7 @@ const Index = () => {
             <img
               src={loc.thumbnailUrl}
               alt={isRTL ? loc.title.ar : loc.title.en}
+              onError={handleImageError}
               className="w-full h-full object-cover scale-105"
             />
             {/* Cinematic Gradient overlay */}
@@ -53,6 +55,9 @@ const Index = () => {
             <div className={`absolute bottom-8 ${isRTL ? 'left-8 text-left' : 'right-8 text-right'} text-white/60 text-sm tracking-widest uppercase`}>
               <span className="block mb-1 text-[#E8C97A]">{isRTL ? loc.region.ar : loc.region.en}</span>
               {isRTL ? loc.title.ar : loc.title.en}
+              {idx === activeBgIndex && (
+                <PhotoCredit credit={loc.photoCredit} isRTL={isRTL} className="mt-2 normal-case tracking-normal" />
+              )}
             </div>
           </div>
         ))}
@@ -143,12 +148,13 @@ const Index = () => {
                 alt={isRTL ? site.title.ar : site.title.en}
                 loading="lazy"
                 decoding="async"
+                onError={handleImageError}
                 className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#2D2118] via-[#2D2118]/40 to-transparent opacity-90 group-hover:opacity-80 transition-opacity" />
               
               <div className="absolute top-6 left-6 right-6 flex justify-between items-start">
-                <span />
+                <PhotoCredit credit={site.photoCredit} isRTL={isRTL} className="max-w-[80%]" />
                 <span className="bg-[#B8945F]/90 text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-lg">
                   {isRTL ? site.region.ar : site.region.en}
                 </span>
