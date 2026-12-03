@@ -260,6 +260,7 @@ const Explore = () => {
           onClose={() => setSkyboxOpen(false)}
           skyboxUrl={selectedLocation.skyboxUrl}
           locationTitle={isRTL ? selectedLocation.title.ar : selectedLocation.title.en}
+          source={selectedLocation.tourSource}
         />
       )}
       

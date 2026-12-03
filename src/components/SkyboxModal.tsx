@@ -7,9 +7,11 @@ interface SkyboxModalProps {
   onClose: () => void;
   skyboxUrl: string;
   locationTitle: string;
+  /** Source of the 360° imagery, e.g. "Google Street View". */
+  source?: string;
 }
 
-const SkyboxModal = ({ isOpen, onClose, skyboxUrl, locationTitle }: SkyboxModalProps) => {
+const SkyboxModal = ({ isOpen, onClose, skyboxUrl, locationTitle, source }: SkyboxModalProps) => {
   const { isRTL } = useLanguage();
   const [isLoading, setIsLoading] = useState(true);
   const [isFullscreen, setIsFullscreen] = useState(false);
@@ -97,6 +99,8 @@ const SkyboxModal = ({ isOpen, onClose, skyboxUrl, locationTitle }: SkyboxModalP
             src={skyboxUrl}
             className="w-full h-full border-0"
             allow="fullscreen; gyroscope; accelerometer"
+            referrerPolicy="no-referrer-when-downgrade"
+            loading="lazy"
             allowFullScreen
             onLoad={() => setIsLoading(false)}
             title={locationTitle}
@@ -110,6 +114,7 @@ const SkyboxModal = ({ isOpen, onClose, skyboxUrl, locationTitle }: SkyboxModalP
             {isRTL
               ? 'اسحب للتحرك • استخدم عجلة الفأرة للتكبير • اضغط ESC للإغلاق'
               : 'Drag to look around • Scroll to zoom • Press ESC to close'}
+            {source && (isRTL ? ` • الصور: ${source}` : ` • Imagery: ${source}`)}
           </p>
         </div>
       </div>

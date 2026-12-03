@@ -8,6 +8,15 @@ export interface PhotoCredit {
 /** Shown if a remote photo fails to load. */
 export const PLACEHOLDER_IMAGE = '/images/placeholder.webp';
 
+/**
+ * Keyless Google Maps Street View embed for a point. Shows the nearest real
+ * 360° panorama (Google or contributor photo spheres); must be used in an iframe.
+ */
+export const streetViewEmbed = (lat: number, lng: number, heading = 0) =>
+  `https://www.google.com/maps/embed?origin=mfe&pb=!3m1!1sar!5m1!1sar!6m6!1m5!2m2!1d${lat}!2d${lng}!4f${heading}!5f1`;
+
+const GOOGLE_SV = 'Google Street View';
+
 export type LocationCategory = 'site' | 'museum';
 
 export interface LocalizedText {
@@ -19,8 +28,10 @@ export interface CuratedLocation {
   id: string;
   title: LocalizedText;
   description: LocalizedText;
-  /** 360° tour URL. Optional: tours are rolled out gradually; locations without one show a "coming soon" state. */
+  /** 360° tour URL (rendered in an iframe). Optional: tours are rolled out gradually; locations without one show a "coming soon" state. */
   skyboxUrl?: string;
+  /** Where the 360° imagery comes from, shown in the tour viewer. */
+  tourSource?: string;
   thumbnailUrl: string;
   /** Required attribution for openly licensed photos (e.g. Wikimedia Commons). */
   photoCredit?: PhotoCredit;
@@ -81,6 +92,8 @@ export const curatedLocations: CuratedLocation[] = [
       sourceUrl: 'https://commons.wikimedia.org/wiki/File:Masmak_Fort_(221650667).jpeg',
     },
     region: { en: 'Riyadh', ar: 'الرياض' },
+    skyboxUrl: streetViewEmbed(24.6312, 46.7134),
+    tourSource: GOOGLE_SV,
     category: 'museum',
     type: 'historical',
     coords: [24.6311, 46.7134],
@@ -143,6 +156,8 @@ export const curatedLocations: CuratedLocation[] = [
       sourceUrl: 'https://commons.wikimedia.org/wiki/File:27,_Hegra_(Mada%27in_Salih),_Saudi_Arabia.jpg',
     },
     region: { en: 'AlUla', ar: 'العلا' },
+    skyboxUrl: streetViewEmbed(26.77401, 37.9612),
+    tourSource: GOOGLE_SV,
     category: 'site',
     type: 'historical',
     coords: [26.6204, 37.9208],
@@ -189,6 +204,8 @@ export const curatedLocations: CuratedLocation[] = [
       sourceUrl: 'https://commons.wikimedia.org/wiki/File:Quba_Mosque_(2024).jpg',
     },
     region: { en: 'Madinah', ar: 'المدينة المنورة' },
+    skyboxUrl: streetViewEmbed(24.4393, 39.6172),
+    tourSource: GOOGLE_SV,
     category: 'site',
     type: 'religious',
     coords: [24.4398, 39.6166],
@@ -237,6 +254,8 @@ export const curatedLocations: CuratedLocation[] = [
     },
     thumbnailUrl: '/images/al-soudah.webp',
     region: { en: 'Abha', ar: 'أبها' },
+    skyboxUrl: streetViewEmbed(18.268, 42.37),
+    tourSource: GOOGLE_SV,
     category: 'site',
     type: 'natural',
     coords: [18.2164, 42.3589],
@@ -259,6 +278,8 @@ export const curatedLocations: CuratedLocation[] = [
       sourceUrl: 'https://commons.wikimedia.org/wiki/File:National_Museum_Riyadh_(6329577420).jpg',
     },
     region: { en: 'Riyadh', ar: 'الرياض' },
+    skyboxUrl: streetViewEmbed(24.6476, 46.7105),
+    tourSource: GOOGLE_SV,
     category: 'museum',
     type: 'cultural',
     coords: [24.6476, 46.7105],
